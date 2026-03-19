@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Simulador Contábil</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div id="app">
+
+  <!-- MENU -->
+  <aside>
+    <h2>Simulador</h2>
+    <button onclick="navegar('inicio')">Início</button>
+    <button onclick="navegar('receita')">Receita Federal</button>
+    <button onclick="navegar('cadastro')">Cadastro</button>
+    <button onclick="navegar('movimentacoes')">Movimentações</button>
+    <button onclick="navegar('downloads')">Arquivos</button>
+  </aside>
+
+  <!-- CONTEÚDO -->
+  <main>
+
+    <!-- INÍCIO -->
+    <section id="inicio" class="tela ativa">
+      <h1>Bem-vindo</h1>
+      <p>Este simulador irá te guiar pelas etapas do sistema contábil.</p>
+
+      <button onclick="iniciar()">Começar</button>
+      <button onclick="navegar('menu')">Pular tutorial</button>
+    </section>
+
+    <!-- RECEITA -->
+    <section id="receita" class="tela">
+      <h1>Receita Federal</h1>
+
+      <input id="cnpj" placeholder="Digite o CNPJ">
+
+      <button onclick="consultar()">Consultar</button>
+
+      <div id="resultado" class="hidden">
+        <p><strong>Empresa:</strong> Exemplo LTDA</p>
+        <p><strong>Situação:</strong> Ativa</p>
+      </div>
+    </section>
+
+    <!-- CADASTRO -->
+    <section id="cadastro" class="tela">
+      <h1>Cadastro</h1>
+
+      <input placeholder="Nome da empresa">
+      <input placeholder="CNPJ">
+
+      <button onclick="salvar()">Salvar</button>
+    </section>
+
+    <!-- MOVIMENTAÇÕES -->
+    <section id="movimentacoes" class="tela">
+      <h1>Movimentações</h1>
+
+      <p>Simulação de lançamentos contábeis.</p>
+      <button onclick="registrar()">Registrar lançamento</button>
+    </section>
+
+    <!-- DOWNLOADS -->
+    <section id="downloads" class="tela">
+      <h1>Arquivos</h1>
+
+      <button onclick="abrirPDF('razo')">Razonetes</button>
+      <button onclick="abrirPDF('diario')">Diário</button>
+      <button onclick="abrirPDF('balanco')">Balanço</button>
+
+      <iframe id="viewer"></iframe>
+    </section>
+
+  </main>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
